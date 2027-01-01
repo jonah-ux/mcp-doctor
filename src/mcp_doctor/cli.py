@@ -221,6 +221,11 @@ def main(argv: list[str] | None = None) -> int:
             if args.baseline == "-":
                 raise ValueError("baseline must be a file path, not stdin")
             baseline_data = _load_document(args.baseline)
+            baseline_findings, _ = _validate(baseline_data)
+            baseline_errors = [finding for finding in baseline_findings if finding["severity"] == "error"]
+            if baseline_errors:
+                first = baseline_errors[0]
+                raise ValueError(f"baseline has an invalid contract ({first['code']} at {first['path']})")
             baseline_records = _contract_records(baseline_data)
             current_records = _contract_records(data)
             diff = _baseline_diff(current_records, baseline_records)

@@ -1,0 +1,53 @@
+{
+  "tools": [
+    {
+      "name": "search_tickets",
+      "description": "Search synthetic tickets by text and project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query",
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "get_ticket",
+      "description": "Read a synthetic ticket by ID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "list_labels",
+      "description": "List labels for a synthetic project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    }
+  ]
+}

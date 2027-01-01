@@ -63,6 +63,21 @@ The report exposes only stable entry names and SHA-256 digests, plus added,
 removed, and changed entries. Drift is a warning by default; add
 `--fail-on-drift` to make it fail CI with exit code `1`.
 
+### Review a contract change
+
+The synthetic ticket example shows an added tool, a removed tool, and a changed
+input schema. Run the comparison from the repository root after installing the CLI.
+
+```bash
+mcp-doctor check examples/ticket-server-changed.json \
+  --baseline examples/ticket-server-baseline.json --json
+```
+
+The report identifies `tools:list_labels` as added, `tools:summarize_ticket` as
+removed, and `tools:search_tickets` as changed. It includes entry digests and
+reports `MCP010` as a warning. Add `--fail-on-drift` to return exit code 1 in CI.
+An invalid baseline returns `MCP008` and exit code 2.
+
 ## See it work
 
 The demo shows both sides of the contract: a clean manifest passes, while a missing description and a resource without a URI fail with stable diagnostic codes.
